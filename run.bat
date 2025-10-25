@@ -1,0 +1,1 @@
+java --module-path "javafx-sdk-22\lib" --add-modules javafx.controls,javafx.fxml,javafx.web,javafx.media --add-opens javafx.graphics/org.controlsfx.control=org.controlsfx.controls --enable-native-access=ALL-UNNAMED -jar target/admin-1.0-SNAPSHOT.jar
