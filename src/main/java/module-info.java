@@ -11,7 +11,13 @@ module org.boda.admin {
     requires com.fasterxml.jackson.databind;
     requires java.net.http;
     requires java.sql;
+    requires org.json;
 
     opens org.boda.admin to javafx.fxml;
     exports org.boda.admin;
+
+
+    opens org.boda.admin.LoginAndReg to javafx.fxml;
+    opens org.boda.admin.MainBage to javafx.fxml;
+    opens org.boda.admin.MainBage.MainBageOperations to javafx.fxml;
 }
