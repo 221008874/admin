@@ -7,8 +7,11 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import org.boda.admin.HelloApplication;
 import org.boda.admin.RemoteApiClient.API.RemoteTellerAPI;
 import org.boda.admin.RemoteApiClient.API.TellerAPIImpl;
+
+import java.io.IOException;
 
 public class ManageTeller {
 
@@ -29,6 +32,13 @@ public class ManageTeller {
         // Show default content
         showDefaultContent();
     }
+
+    @FXML
+    public void navToHome() throws IOException {
+        HelloApplication.setRoot("MainBage/Dashboard");
+    }
+
+
 
     @FXML
     private void toggleFullscreen(MouseEvent event) {

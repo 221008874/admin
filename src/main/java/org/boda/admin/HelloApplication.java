@@ -37,7 +37,7 @@ public class HelloApplication extends Application {
             // Load the initial view
             scene = new Scene(loadFXML("hello-view"), 1300, 750);
             primaryStage.setScene(scene);
-            primaryStage.setTitle("Dr. Mostafa Clinic Management System");
+            primaryStage.setTitle("Admin Application");
             primaryStage.setResizable(true);
             primaryStage.setMaximized(true); // Better than full screen
 

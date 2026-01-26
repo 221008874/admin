@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import java.lang.String?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.boda.admin.MainBage.MainBageOperations.ViewFeedBack"
+            style="-fx-background-color: linear-gradient(to bottom right, #f8f9fa, #e9ecef);">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_RIGHT" prefHeight="60.0" prefWidth="1200.0"
+              style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+            <children>
+                <!-- Page Title -->
+                <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Customer Feedback Analytics"
+                               style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 22px;">
+                            <padding>
+                                <Insets left="20.0" />
+                            </padding>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+
+                <!-- Action Buttons -->
+                <HBox alignment="CENTER_RIGHT" spacing="12">
+                    <children>
+                        <!-- Export CSV Button -->
+                        <Button fx:id="exportCsvButton" onAction="#handleExportCSV"
+                                styleClass="button-success" text="Export CSV" disable="true">
+                            <graphic>
+                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../assets/csv-icon.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Export feedback as CSV file" />
+                            </tooltip>
+                        </Button>
+
+                        <!-- Export PDF Button -->
+                        <Button fx:id="exportPdfButton" onAction="#handleExportPDF"
+                                styleClass="button-primary" text="Export PDF" disable="true">
+                            <graphic>
+                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../assets/pdf-icon.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Export feedback as PDF report" />
+                            </tooltip>
+                        </Button>
+
+                        <!-- Fullscreen Toggle -->
+                        <Button fx:id="fullScreenBtn" onAction="#toggleFullscreen"
+                                styleClass="button-secondary" text="" minWidth="40" minHeight="40">
+                            <graphic>
+                                <ImageView fx:id="fullScreenIcon" fitHeight="20.0" fitWidth="20.0" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../assets/fullscreen-icon.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Toggle Fullscreen" />
+                            </tooltip>
+                        </Button>
+
+                        <!-- Return Button -->
+                        <Button fx:id="returnButton" onAction="#navToHome"
+                                styleClass="button-secondary" text="" minWidth="40" minHeight="40">
+                            <graphic>
+                                <ImageView fitHeight="20.0" fitWidth="20.0" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../assets/back-icon.png" />
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Return to Dashboard" />
+                            </tooltip>
+                        </Button>
+                    </children>
+                    <padding>
+                        <Insets right="20.0" />
+                    </padding>
+                </HBox>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- LEFT SIDEBAR - STATISTICS -->
+    <left>
+        <VBox prefWidth="300.0" spacing="20"
+              style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 3);">
+            <padding>
+                <Insets top="25.0" right="20.0" bottom="25.0" left="20.0" />
+            </padding>
+
+            <!-- Logo -->
+            <HBox alignment="CENTER">
+                <ImageView fitHeight="60.0" fitWidth="60.0" preserveRatio="true">
+                    <image>
+                        <Image url="@../../assets/logo.png" />
+                    </image>
+                </ImageView>
+            </HBox>
+
+            <!-- Summary Card -->
+            <VBox spacing="15">
+                <Label text="FEEDBACK SUMMARY"
+                       style="-fx-text-fill: #3498db; -fx-font-weight: bold; -fx-font-size: 16px;" />
+
+                <!-- Total Feedback Card -->
+                <VBox spacing="5" style="-fx-background-color: #e8f4f8; -fx-background-radius: 8; -fx-padding: 15;">
+                    <Label text="TOTAL FEEDBACK"
+                           style="-fx-text-fill: #2c3e50; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                    <HBox alignment="BASELINE_LEFT" spacing="5">
+                        <Label fx:id="totalCountLabel" text="0"
+                               style="-fx-text-fill: #3498db; -fx-font-size: 32px; -fx-font-weight: bold;" />
+                        <Label text="entries"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Rating Breakdown -->
+                <VBox spacing="10">
+                    <Label text="RATING DISTRIBUTION"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: bold;" />
+
+                    <!-- Average Rating -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Region prefWidth="8" prefHeight="8"
+                                style="-fx-background-color: #f39c12; -fx-background-radius: 4;" />
+                        <Label text="Average Rating"
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 14px;" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="avgRatingLabel" text="0.0"
+                               style="-fx-text-fill: #f39c12; -fx-font-weight: bold; -fx-font-size: 16px;" />
+                    </HBox>
+
+                    <!-- High Ratings (≥4) -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Region prefWidth="8" prefHeight="8"
+                                style="-fx-background-color: #27ae60; -fx-background-radius: 4;" />
+                        <Label text="High Ratings (≥4)"
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 14px;" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="highRatingCountLabel" text="0"
+                               style="-fx-text-fill: #27ae60; -fx-font-weight: bold; -fx-font-size: 16px;" />
+                    </HBox>
+
+                    <!-- Low Ratings (≤2) -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Region prefWidth="8" prefHeight="8"
+                                style="-fx-background-color: #e74c3c; -fx-background-radius: 4;" />
+                        <Label text="Low Ratings (≤2)"
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 14px;" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lowRatingCountLabel" text="0"
+                               style="-fx-text-fill: #e74c3c; -fx-font-weight: bold; -fx-font-size: 16px;" />
+                    </HBox>
+                </VBox>
+
+                <!-- Service Distribution -->
+                <VBox spacing="10">
+                    <Label text="TOP SERVICES"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                    <VBox fx:id="topServicesBox" spacing="8" />
+                </VBox>
+
+                <!-- Rating Quality Metric -->
+                <VBox spacing="5" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 15;">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Feedback Quality"
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 12px; -fx-font-weight: bold;"
+                               HBox.hgrow="ALWAYS" />
+                        <Label fx:id="qualityScoreLabel" text="0/5"
+                               style="-fx-text-fill: #9b59b6; -fx-font-weight: bold; -fx-font-size: 18px;" />
+                    </HBox>
+                    <!-- Quality Progress Bar -->
+                    <Region fx:id="qualityProgressBar" prefHeight="6" maxWidth="Infinity"
+                            style="-fx-background-color: #e0e0e0; -fx-background-radius: 3;">
+                        <StackPane.margin>
+                            <Insets top="5.0" />
+                        </StackPane.margin>
+                    </Region>
+                </VBox>
+            </VBox>
+
+            <!-- Last Updated -->
+            <VBox spacing="5" style="-fx-border-color: #eee; -fx-border-width: 1 0 0 0; -fx-padding: 15 0 0 0;">
+                <Label text="Last Updated"
+                       style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" />
+                <Label fx:id="lastUpdatedLabel" text="--:--"
+                       style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 14px;" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- CENTER CONTENT -->
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;">
+
+            <!-- Controls Card -->
+            <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                <padding>
+                    <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+                </padding>
+
+                <!-- Controls Header -->
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Feedback Management"
+                           style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 18px;"
+                           HBox.hgrow="ALWAYS" />
+                    <Button fx:id="refreshButton" onAction="#handleRefresh"
+                            styleClass="button-primary" text="Refresh Data">
+                        <graphic>
+                            <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+                                <image>
+                                    <Image url="@../../assets/refresh-icon.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+
+                <!-- Filter Controls -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="FILTER BY SERVICE"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                        <ComboBox fx:id="serviceFilterCombo" styleClass="modern-combobox"
+                                  promptText="All Services" prefWidth="150" />
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="FILTER BY RATING"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                        <ComboBox fx:id="ratingFilterCombo" styleClass="modern-combobox"
+                                  promptText="All Ratings" prefWidth="120" />
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="SEARCH"
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                        <TextField fx:id="searchField" styleClass="text-field"
+                                   promptText="Search feedback..." prefWidth="200" />
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <!-- Status Label -->
+                    <Label fx:id="statusLabel" text="Ready to load feedback"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-style: italic; -fx-font-size: 12px;" />
+                </HBox>
+            </VBox>
+
+            <!-- Feedback Table Card -->
+            <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                <padding>
+                    <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+                </padding>
+
+                <!-- Table Header -->
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="FEEDBACK LIST"
+                           style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 16px;" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="tableCountLabel" text="Showing 0 entries"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" />
+                </HBox>
+
+                <!-- Feedback Table -->
+                <TableView fx:id="feedbackTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: transparent; -fx-table-cell-border-color: transparent;">
+                    <columns>
+                        <!-- Email Column -->
+                        <TableColumn fx:id="emailColumn" text="EMAIL" minWidth="180" prefWidth="200">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="✉️" style="-fx-font-size: 12;" />
+                                    <Label text="Email" />
+                                </HBox>
+                            </graphic>
+                        </TableColumn>
+
+                        <!-- Service Column -->
+                        <TableColumn fx:id="serviceColumn" text="SERVICE" minWidth="100" prefWidth="120">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="🔧" style="-fx-font-size: 12;" />
+                                    <Label text="Service" />
+                                </HBox>
+                            </graphic>
+                        </TableColumn>
+
+                        <!-- Rating Column -->
+                        <TableColumn fx:id="ratingColumn" text="RATING" minWidth="90" prefWidth="100"
+                                     style="-fx-alignment: CENTER;">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="⭐" style="-fx-font-size: 12;" />
+                                    <Label text="Rating" />
+                                </HBox>
+                            </graphic>
+                        </TableColumn>
+
+                        <!-- Feedback Column -->
+                        <TableColumn fx:id="feedbackColumn" text="FEEDBACK" minWidth="250" prefWidth="350">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="💬" style="-fx-font-size: 12;" />
+                                    <Label text="Feedback" />
+                                </HBox>
+                            </graphic>
+                        </TableColumn>
+
+                        <!-- Date Column -->
+                        <TableColumn fx:id="dateColumn" text="SUBMITTED AT" minWidth="140" prefWidth="160">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="📅" style="-fx-font-size: 12;" />
+                                    <Label text="Date" />
+                                </HBox>
+                            </graphic>
+                        </TableColumn>
+                    </columns>
+
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40;">
+                            <Label text="No feedback data available"
+                                   style="-fx-text-fill: #bdc3c7; -fx-font-size: 14px;" />
+                            <Button onAction="#handleRefresh" styleClass="button-outline" text="Load Feedback">
+                                <graphic>
+                                    <Label text="⟳" />
+                                </graphic>
+                            </Button>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- Bottom Stats Row -->
+            <HBox spacing="20">
+                <!-- Recent Feedback Card -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);"
+                      HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+                    </padding>
+                    <Label text="RECENT FEEDBACK"
+                           style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 14px;" />
+                    <VBox fx:id="recentFeedbackBox" spacing="10" />
+                </VBox>
+
+                <!-- Export History Card -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);"
+                      HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+                    </padding>
+                    <Label text="EXPORT HISTORY"
+                           style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 14px;" />
+                    <VBox fx:id="exportHistoryBox" spacing="8" />
+                </VBox>
+
+                <!-- Quick Actions Card -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);"
+                      HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+                    </padding>
+                    <Label text="QUICK ACTIONS"
+                           style="-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 14px;" />
+                    <VBox spacing="10">
+                        <Button onAction="#exportSelected" styleClass="button-outline" text="Export Selected">
+                            <graphic>
+                                <Label text="📤" />
+                            </graphic>
+                        </Button>
+                        <Button onAction="#viewCharts" styleClass="button-outline" text="View Charts">
+                            <graphic>
+                                <Label text="📊" />
+                            </graphic>
+                        </Button>
+                        <Button onAction="#clearFilters" styleClass="button-outline" text="Clear Filters">
+                            <graphic>
+                                <Label text="🗑️" />
+                            </graphic>
+                        </Button>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- BOTTOM FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER" prefHeight="50.0"
+              style="-fx-background-color: #2c3e50; -fx-background-radius: 0 0 12 12;">
+            <children>
+                <Label text="Feedback Analytics Dashboard • Exports saved in 'feedBack_YYYY-MM-DD' folders • "
+                       style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px;" />
+                <Label fx:id="generationTimeLabel" text=""
+                       style="-fx-text-fill: #ecf0f1; -fx-font-weight: bold; -fx-font-size: 12px;" />
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>

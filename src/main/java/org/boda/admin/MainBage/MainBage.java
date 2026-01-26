@@ -30,8 +30,7 @@ public class MainBage {
     @FXML private Button clearSearchBtn;
     @FXML private Button mainOPButton1;
     @FXML private Button mainOPButton;
-    @FXML private Button AddNewZoneButon;
-    @FXML private Button UpdateUserDataButton;
+    @FXML private Button reportsButton;
     @FXML private Button SettingsButton;
 
     // Services
@@ -61,6 +60,8 @@ public class MainBage {
         fullScreen.setOnMouseReleased(this::handleButtonRelease);
         fullScreen.setOnMouseEntered(e -> fullScreen.setEffect(buttonShadow));
         fullScreen.setOnMouseExited(e -> fullScreen.setEffect(null));
+
+
     }
 
     @FXML
@@ -270,20 +271,24 @@ public class MainBage {
         });
 
         // View Queue Status button (already has navigation)
-        AddNewZoneButon.setOnAction(event -> {
-
-                showAlert("Navigation Error", "Failed to open queue status", Alert.AlertType.ERROR);
+        reportsButton.setOnAction(event -> {
+            try {
+                HelloApplication.setRoot("MainBage/MainBageOperations/report-view");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
 
         });
 
-        // Update User Data button
-        UpdateUserDataButton.setOnAction(event -> {
-            showAlert("Update User", "Update User Data functionality coming soon...", Alert.AlertType.INFORMATION);
-        });
+
 
         // Settings button
         SettingsButton.setOnAction(event -> {
-            showAlert("Settings", "Settings functionality coming soon...", Alert.AlertType.INFORMATION);
+            try {
+                HelloApplication.setRoot("MainBage/MainBageOperations/ViewFeedBack");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 

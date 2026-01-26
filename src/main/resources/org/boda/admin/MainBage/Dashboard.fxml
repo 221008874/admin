@@ -41,19 +41,12 @@
                                                 <Insets />
                                             </VBox.margin>
                                             <children>
-                                                <Button fx:id="AddNewZoneButon" mnemonicParsing="false" prefHeight="42.0" prefWidth="170.0" styleClass="button-primary" text="View Queue status" />
+                                                <Button fx:id="reportsButton" mnemonicParsing="false" prefHeight="42.0" prefWidth="170.0" styleClass="button-primary" text="daily report" />
                                             </children>
                                         </HBox>
-                                        <HBox alignment="CENTER" prefHeight="34.0" prefWidth="742.0">
-                                            <children>
-                                                <Button fx:id="UpdateUserDataButton" mnemonicParsing="false" prefHeight="42.0" prefWidth="170.0" styleClass="button-primary" />
-                                            </children>
-                                        </HBox>
-                                        <HBox alignment="CENTER" prefHeight="30.0" prefWidth="742.0">
-                                            <children>
-                                                <Button fx:id="SettingsButton" mnemonicParsing="false" prefHeight="42.0" prefWidth="170.0" styleClass="button-primary" text="Settings" />
-                                            </children>
-                                        </HBox>
+                                          <Button fx:id="SettingsButton" mnemonicParsing="false" prefHeight="42.0" prefWidth="170.0" styleClass="button-primary" text="View feedback" />
+                                        <HBox alignment="CENTER" prefHeight="34.0" prefWidth="742.0" />
+                                        <HBox alignment="CENTER" prefHeight="30.0" prefWidth="742.0" />
                                     </children>
                                     <HBox.margin>
                                         <Insets />

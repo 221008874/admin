@@ -12,6 +12,9 @@ module org.boda.admin {
     requires java.net.http;
     requires java.sql;
     requires org.json;
+    requires org.apache.pdfbox;
+    requires java.desktop;
+    requires javafx.swing;
 
     opens org.boda.admin to javafx.fxml;
     exports org.boda.admin;

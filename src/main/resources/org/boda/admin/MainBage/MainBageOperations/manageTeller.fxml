@@ -60,6 +60,21 @@
                      <children>
                         <HBox alignment="CENTER" prefHeight="36.0" prefWidth="47.0" styleClass="button-secondary" stylesheets="@../../../../../style.css">
                            <children>
+                              <ImageView fx:id="returnButton" fitHeight="32.0" fitWidth="35.0" onMouseClicked="#navToHome" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../assets/return-icon-19.jpg" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                              </ImageView>
+                           </children>
+                           <HBox.margin>
+                              <Insets right="20.0" />
+                           </HBox.margin>
+                        </HBox>
+                        <HBox alignment="CENTER" prefHeight="36.0" prefWidth="47.0" styleClass="button-secondary" stylesheets="@../../../../../style.css">
+                           <children>
                               <ImageView fx:id="fullScreen" fitHeight="42.0" fitWidth="50.0" onMouseClicked="#toggleFullscreen" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../assets/image_processing20210627-9645-1lsrsdm.png" />

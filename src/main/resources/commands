@@ -1,0 +1,105 @@
+sudo yum update -y
+
+sudo yum install java-17-amazon-corretto-devel -y
+
+java -version
+
+sudo yum install maven -y
+
+mvn -version
+
+sudo yum install git -y
+
+
+
+
+
+
+
+sudo yum install mariadb105-server -y
+
+
+sudo systemctl start mariadb
+
+
+sudo systemctl enable mariadb
+
+sudo mysql_secure_installation
+
+
+
+# Login to MariaDB
+sudo mysql -u root -p
+# Enter password:RootPass2024!
+
+
+
+
+CREATE DATABASE userdb;
+CREATE USER 'appuser'@'localhost' IDENTIFIED BY 'AppPass2024!';
+GRANT ALL PRIVILEGES ON userdb.* TO 'appuser'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+
+
+
+git clone https://github.com/221008874/queue-server.git
+
+cd queue-server
+
+ls -la
+
+
+nano src/main/resources/application.properties
+
+
+server.port=8080
+server.address=0.0.0.0
+
+spring.datasource.url=jdbc:mysql://localhost:3306/userdb?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+spring.datasource.username=appuser
+spring.datasource.password=AppPass2024!
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+
+
+mvn clean package -DskipTests
+
+
+sudo nano /etc/systemd/system/user-server.service
+
+
+
+[Unit]
+Description=User Management Server
+After=syslog.target network.target mariadb.service
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/queue-server
+ExecStart=/usr/bin/java -jar /home/ec2-user/queue-server/target/user-server-1.0.0.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+
+
+
+sudo systemctl daemon-reload
+
+sudo systemctl start user-server
+
+sudo systemctl enable user-server
+
+sudo systemctl status user-server
+
+sudo journalctl -u user-server -f
+
